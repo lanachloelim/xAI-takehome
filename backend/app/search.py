@@ -73,28 +73,34 @@ class SearchService:
         """Build SQLAlchemy conditions from parsed query."""
         conditions = []
         
-        # Must have terms (AND)
-        for term in parsed_query['must']:
-            conditions.append(Post.search_tokens.ilike(f'%{term}%'))
-        
-        # Should have terms (OR)
-        if parsed_query['should']:
+        # If we have ONLY OR terms (no AND terms), treat them as pure OR
+        if parsed_query['should'] and not parsed_query['must'] and not parsed_query['phrases']:
             or_conditions = [Post.search_tokens.ilike(f'%{term}%') for term in parsed_query['should']]
             if or_conditions:
                 conditions.append(or_(*or_conditions))
+        else:
+            # Must have terms (AND)
+            for term in parsed_query['must']:
+                conditions.append(Post.search_tokens.ilike(f'%{term}%'))
+            
+            # Should have terms (OR) - only add if we have must terms
+            if parsed_query['should'] and parsed_query['must']:
+                or_conditions = [Post.search_tokens.ilike(f'%{term}%') for term in parsed_query['should']]
+                if or_conditions:
+                    conditions.append(or_(*or_conditions))
+            
+            # Exact phrases
+            for phrase in parsed_query['phrases']:
+                conditions.append(Post.content.ilike(f'%{phrase}%'))
         
         # Must not have terms (NOT)
         for term in parsed_query['must_not']:
             conditions.append(~Post.search_tokens.ilike(f'%{term}%'))
         
-        # Exact phrases
-        for phrase in parsed_query['phrases']:
-            conditions.append(Post.content.ilike(f'%{phrase}%'))
-        
         # Add expanded keywords from Grok
         expanded = query_understanding.get('expanded_keywords', [])
-        if expanded and not parsed_query['must']:
-            # If no explicit must terms, use expanded keywords as OR
+        if expanded and not parsed_query['must'] and not parsed_query['should']:
+            # If no explicit must or should terms, use expanded keywords as OR
             or_conditions = [Post.search_tokens.ilike(f'%{kw.lower()}%') for kw in expanded[:5]]
             if or_conditions:
                 conditions.append(or_(*or_conditions))

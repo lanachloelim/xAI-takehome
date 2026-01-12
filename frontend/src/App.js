@@ -140,7 +140,7 @@ function App() {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-white focus:outline-none focus:border-x-blue"
+                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-x-gray focus:outline-none focus:border-x-blue"
                     >
                       <option value="relevance">Relevance</option>
                       <option value="date">Most Recent</option>
@@ -152,7 +152,7 @@ function App() {
                     <select
                       value={sentiment}
                       onChange={(e) => setSentiment(e.target.value)}
-                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-white focus:outline-none focus:border-x-blue"
+                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-x-gray focus:outline-none focus:border-x-blue"
                     >
                       <option value="any">Any</option>
                       <option value="positive">Positive</option>
@@ -165,7 +165,7 @@ function App() {
                     <select
                       value={dateRange}
                       onChange={(e) => setDateRange(e.target.value)}
-                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-white focus:outline-none focus:border-x-blue"
+                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-x-gray focus:outline-none focus:border-x-blue"
                     >
                       <option value="any">Any Time</option>
                       <option value="recent">Last 24h</option>
@@ -180,7 +180,7 @@ function App() {
                       value={minLikes}
                       onChange={(e) => setMinLikes(e.target.value)}
                       placeholder="e.g., 1000"
-                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-white placeholder-x-gray focus:outline-none focus:border-x-blue"
+                      className="w-full px-3 py-2 bg-x-darker border border-x-border rounded-lg text-x-gray placeholder-x-gray focus:outline-none focus:border-x-blue"
                     />
                   </div>
                 </div>

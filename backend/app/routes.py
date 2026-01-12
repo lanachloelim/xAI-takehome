@@ -236,8 +236,12 @@ async def get_stats(db: Session = Depends(get_db)):
 # Seed data endpoint
 @router.post("/seed")
 async def seed_database(db: Session = Depends(get_db)):
-    """Seed database with sample data from popular accounts."""
-    popular_accounts = ["elonmusk", "sama", "billgates", "naval", "pmarca"]
+    """Seed database with real posts from popular accounts."""
+    popular_accounts = [
+        "elonmusk", "sama", "billgates", "naval", "pmarca",
+        "paulg", "balajis", "VitalikButerin", "karpathy", "ylecun",
+        "AndrewYNg", "fchollet", "hardmaru", "jeffdean", "goodfellow_ian"
+    ]
     
     results = []
     for username in popular_accounts:
@@ -245,7 +249,7 @@ async def seed_database(db: Session = Depends(get_db)):
             result = await scrape_account(
                 username=username,
                 background_tasks=BackgroundTasks(),
-                max_posts=10,
+                max_posts=20,
                 db=db
             )
             results.append({"username": username, "status": "success", **result})

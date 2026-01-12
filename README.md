@@ -196,12 +196,41 @@ xAI-takehome/
 └── README.md
 ```
 
+## Data Collection
+
+### X (Twitter) API Integration
+
+This project uses **Desearch API** (a third-party X scraper) for data collection instead of the official X API.
+
+**Why Desearch API?**
+- **Cost-effective**: Free tier available vs. X API Basic tier ($100/month minimum)
+- **Immediate access**: No approval process or tier upgrades needed
+- **Project feasibility**: Enables rapid prototyping and demonstration
+- **Full metadata**: Provides complete post data including media, links, and engagement metrics
+
+**Production Considerations:**
+- **Best practice**: Use official X API v2 for production applications
+- **Benefits of official API**: 
+  - Direct access to X platform
+  - Official support and SLA
+  - Better rate limits at scale
+  - Compliance with X Terms of Service
+- **Migration path**: The scraper architecture (`scraper.py`) is designed to easily swap Desearch API with official X API by updating the client implementation
+
+**Current Implementation:**
+- Scrapes real posts from 15+ popular tech accounts
+- ~300 posts seeded on startup
+- Full metadata: author, timestamp, likes, retweets, replies, views
+- Media URLs and external links preserved
+- Rate limiting: 1 request/second
+
 ## Technical Specifications
 
 ### Backend
 - **Framework**: FastAPI 0.109
 - **Database**: SQLAlchemy 2.0 with SQLite
 - **AI Integration**: OpenAI-compatible client for Grok API
+- **Data Source**: Desearch API for X post scraping
 - **Python**: 3.11+
 
 ### Frontend
