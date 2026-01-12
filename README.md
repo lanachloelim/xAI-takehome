@@ -1,6 +1,7 @@
 # Grok X Search
 
 A Grok-powered intelligent search system for X (Twitter) posts that enables natural language discovery and retrieval with AI-enhanced query understanding and summarization.
+Demo video: https://youtu.be/yE4BMmodays
 
 ![Grok X Search](https://img.shields.io/badge/Powered%20by-Grok%20AI-blue)
 ![Python](https://img.shields.io/badge/Python-3.11+-green)
